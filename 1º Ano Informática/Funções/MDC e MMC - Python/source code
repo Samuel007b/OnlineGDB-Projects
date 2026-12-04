@@ -1,0 +1,24 @@
+def mdc(numero1, numero2):
+    while(numero2!=0):
+        resto=numero1%numero2
+        numero1 = numero2
+        numero2 = resto
+    return numero1
+def mmc(numero1, numero2):
+    return numero1*numero2/mdc(numero1, numero2)
+while True:
+    print("\n----- MDC e MMC -----\n")
+    valores=0
+    while(valores<2):
+        valores = int(input("Quantos valores você deseja calcular o MDC e o MMC? "))
+    mmc_parcial=1
+    mdc_parcial=0
+    for i in range(1, valores+1):
+        num = int(input(f"Digite o {i}º número: "))
+        mmc_parcial=mmc(mmc_parcial, num)
+        mdc_parcial=mdc(mdc_parcial, num)
+    print(f"\nO MMC desses {valores} números é {mmc_parcial:g}.")
+    print(f"O MDC desses {valores} números é {mdc_parcial:g}.")
+    opcao = input("\nPressione [S] para sair ou selecione outro caractere para continuar...")
+    if (opcao=='s'or opcao=='S'):
+        break
